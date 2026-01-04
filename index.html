@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>منصة SiNTools - الأدوات الإحترافية</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="sinicon.png" type="image/png" />
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --gold: #FFB300;
+      --gold-light: #ffc233;
+      --silver: #E0E0E0;
+      --silver-dark: #A0A0A0;
+      --panel: #1A1A1A;
+      --panel-light: #222222;
+      --muted: #888888;
+      --radius: 10px;
+      --radius-sm: 6px;
+      --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      --border: 1px solid rgba(255, 179, 0, 0.08);
+      --border-light: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: var(--bg);
+      color: var(--silver);
+      line-height: 1.6;
+      overflow-x: hidden;
+      font-weight: 400;
+    }
+
+    /* ========== Header - محسّن ========== */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(10, 10, 10, 0.95);
+      border-bottom: 1px solid rgba(255, 179, 0, 0.1);
+      height: 65px;
+      backdrop-filter: blur(15px);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 100%;
+      padding: 0 25px;
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* أيقونة المنصة على اليمين */
+    .header-icon {
+      position: absolute;
+      left: 25px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .header-icon img {
+      height: 36px;
+      width: auto;
+      border-radius: 8px;
+      transition: transform var(--transition);
+      filter: brightness(1.1);
+    }
+
+    .header-icon img:hover {
+      transform: scale(1.08);
+    }
+
+    /* الشعار في المنتصف */
+    .header-logo {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .header-logo img {
+      height: 40px;
+      width: auto;
+      filter: brightness(1.15);
+    }
+
+    /* المحفظة على اليسار */
+    .header-wallet {
+      position: absolute;
+      right: 25px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .header-wallet a {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      transition: transform var(--transition);
+    }
+
+    .header-wallet img {
+      height: 32px;
+      width: auto;
+    }
+
+    .header-wallet p {
+      font-size: 10px;
+      margin-top: 3px;
+      color: var(--silver);
+      opacity: 0.7;
+      font-weight: 300;
+    }
+
+    /* ========== Hero Section - محسّن ========== */
+    .hero {
+      max-width: 900px;
+      margin: 85px auto 40px;
+      padding: 0 25px;
+      text-align: center;
+    }
+
+    .hero-title {
+      color: var(--gold);
+      font-size: 1.7rem;
+      margin-bottom: 20px;
+      font-weight: 600;
+      position: relative;
+      padding-bottom: 15px;
+    }
+
+    .hero-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 50%;
+      transform: translateX(50%);
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    /* زر الاشتراك */
+    .subscribe-btn {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      color: #0f0f0f;
+      padding: 12px 28px;
+      border: none;
+      border-radius: var(--radius);
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      margin: 15px 0 30px;
+      transition: all var(--transition);
+      box-shadow: 0 4px 15px rgba(255, 179, 0, 0.2);
+      letter-spacing: 0.3px;
+    }
+
+    .subscribe-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 179, 0, 0.3);
+    }
+
+    /* ========== User Info Grid - جديد ========== */
+    .user-info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      max-width: 700px;
+      margin: 30px auto 40px;
+      position: relative;
+    }
+
+    .user-info-grid::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      right: 50%;
+      transform: translate(50%, -50%);
+      width: 1px;
+      height: 60%;
+      background: linear-gradient(to bottom, transparent, rgba(255, 179, 0, 0.3), transparent);
+    }
+
+    .info-box {
+      background: var(--panel);
+      border-radius: var(--radius);
+      padding: 20px;
+      border: var(--border);
+      text-align: center;
+      transition: transform var(--transition), border-color var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .info-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.6s;
+    }
+
+    .info-box:hover::before {
+      transform: translateX(0);
+    }
+
+    .info-box:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 179, 0, 0.2);
+    }
+
+    .info-box.right {
+      text-align: right;
+    }
+
+    .info-box.left {
+      text-align: left;
+    }
+
+    .info-label {
+      color: var(--gold);
+      font-size: 13px;
+      margin-bottom: 8px;
+      font-weight: 500;
+      opacity: 0.9;
+    }
+
+    .info-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--silver);
+      letter-spacing: 1px;
+      font-family: 'Courier New', monospace;
+      direction: ltr;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .info-detail {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 8px;
+      opacity: 0.8;
+      font-weight: 300;
+    }
+
+    /* ========== Divider - فاصل ========== */
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(255, 179, 0, 0.1) 20%, 
+        rgba(255, 179, 0, 0.2) 50%, 
+        rgba(255, 179, 0, 0.1) 80%, 
+        transparent 100%);
+      margin: 35px auto;
+      width: 100%;
+      max-width: 700px;
+    }
+
+    /* ========== Coupon Section ========== */
+    .coupon-section {
+      max-width: 500px;
+      margin: 20px auto 40px;
+      background: var(--panel);
+      border-radius: var(--radius);
+      padding: 25px;
+      border: var(--border);
+      display: none;
+      animation: fadeIn 0.4s;
+    }
+
+    .coupon-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .coupon-section h3 {
+      color: var(--gold);
+      margin-bottom: 18px;
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .coupon-input-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    #couponInput {
+      flex: 1;
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 179, 0, 0.2);
+      background: rgba(0, 0, 0, 0.2);
+      color: var(--silver);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 14px;
+      transition: all var(--transition);
+    }
+
+    #couponInput:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(255, 179, 0, 0.1);
+    }
+
+    #applyCouponBtn {
+      background: var(--gold);
+      color: var(--bg);
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 11px 20px;
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-size: 14px;
+    }
+
+    #applyCouponBtn:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    .coupon-help {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 12px;
+      font-weight: 300;
+    }
+
+    .coupon-help kbd {
+      background: rgba(255, 179, 0, 0.1);
+      border: 1px solid rgba(255, 179, 0, 0.3);
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 11px;
+      font-family: monospace;
+    }
+
+    /* زر إظهار قسم القسيمة */
+    .show-coupon-btn {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid rgba(255, 179, 0, 0.3);
+      padding: 10px 24px;
+      border-radius: var(--radius);
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-size: 13px;
+      margin: 5px 0 30px;
+    }
+
+    .show-coupon-btn:hover {
+      background: rgba(255, 179, 0, 0.05);
+      border-color: rgba(255, 179, 0, 0.5);
+      transform: translateY(-1px);
+    }
+
+    /* ========== Alert Box ========== */
+    .alert-box {
+      display: none;
+      background: linear-gradient(135deg, rgba(255, 179, 0, 0.9) 0%, rgba(255, 193, 51, 0.9) 100%);
+      color: var(--bg);
+      padding: 18px;
+      border-radius: var(--radius);
+      max-width: 500px;
+      margin: 20px auto 40px;
+      border: 1px solid rgba(255, 179, 0, 0.5);
+      text-align: center;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(255, 179, 0, 0.4); }
+      70% { box-shadow: 0 0 0 10px rgba(255, 179, 0, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 179, 0, 0); }
+    }
+
+    .alert-box p {
+      font-weight: 600;
+      font-size: 15px;
+      margin-bottom: 15px;
+    }
+
+    .alert-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 9px 20px;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      transition: all var(--transition);
+      min-width: 100px;
+    }
+
+    .btn-buy {
+      background: var(--bg);
+      color: var(--gold);
+    }
+
+    .btn-buy:hover {
+      background: #1a1a1a;
+      transform: translateY(-1px);
+    }
+
+    .btn-cancel {
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--bg);
+    }
+
+    .btn-cancel:hover {
+      background: white;
+      transform: translateY(-1px);
+    }
+
+    /* ========== Tools Section ========== */
+    .section-title {
+      text-align: center;
+      color: var(--gold);
+      font-size: 1.6rem;
+      margin: 50px 0 35px;
+      font-weight: 600;
+      position: relative;
+      padding-bottom: 12px;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 50%;
+      transform: translateX(50%);
+      width: 50px;
+      height: 3px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+
+    .tools {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 20px;
+      padding: 0 25px 50px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .tool-card {
+      background: var(--panel);
+      padding: 22px;
+      border-radius: var(--radius);
+      text-align: center;
+      border: var(--border);
+      transition: all var(--transition);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-5px);
+      background: var(--panel-light);
+      border-color: rgba(255, 179, 0, 0.25);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .tool-icon {
+      font-size: 36px;
+      color: var(--gold);
+      margin-bottom: 15px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.9;
+    }
+
+    .tool-card h3 {
+      color: var(--silver);
+      margin-bottom: 8px;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .tool-card p {
+      color: var(--silver-dark);
+      font-size: 13px;
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    .sub-count {
+      color: var(--gold) !important;
+      font-size: 12px !important;
+      font-weight: 500;
+      margin-top: 5px !important;
+      opacity: 0.8;
+    }
+
+    /* ========== Contact Section - محسّن ========== */
+    .contact-section {
+      max-width: 700px;
+      margin: 60px auto 50px;
+      padding: 0 25px;
+    }
+
+    .contact-title {
+      text-align: center;
+      color: var(--gold);
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .contact-box {
+      background: var(--panel);
+      border-radius: var(--radius);
+      padding: 25px;
+      border: var(--border);
+      text-align: center;
+    }
+
+    .contact-icons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 15px;
+    }
+
+    .contact-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.2);
+      color: var(--silver);
+      text-decoration: none;
+      border: var(--border-light);
+      transition: all var(--transition);
+      font-size: 18px;
+      position: relative;
+    }
+
+    .contact-icon:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 179, 0, 0.08);
+      border-color: rgba(255, 179, 0, 0.3);
+      color: var(--gold);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .contact-icon::after {
+      content: attr(title);
+      position: absolute;
+      bottom: -35px;
+      background: var(--gold);
+      color: var(--bg);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      opacity: 0;
+      transition: all var(--transition);
+      white-space: nowrap;
+      font-weight: 500;
+    }
+
+    .contact-icon:hover::after {
+      bottom: -28px;
+      opacity: 1;
+    }
+
+    /* ========== Footer - محسّن جداً ========== */
+    footer {
+      border-top: var(--border);
+      padding: 40px 25px 30px;
+      background: rgba(0, 0, 0, 0.2);
+      margin-top: 50px;
+    }
+
+    .footer-sections {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: 0 auto 35px;
+    }
+
+    .footer-section {
+      background: var(--panel);
+      border-radius: var(--radius);
+      padding: 18px;
+      border: var(--border);
+      transition: transform var(--transition);
+    }
+
+    .footer-section:hover {
+      transform: translateY(-3px);
+    }
+
+    .footer-section h3 {
+      color: var(--gold);
+      margin-bottom: 15px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 179, 0, 0.1);
+    }
+
+    .footer-section h3 i {
+      transition: transform var(--transition);
+      font-size: 14px;
+      opacity: 0.7;
+    }
+
+    .footer-section.active h3 i {
+      transform: rotate(180deg);
+    }
+
+    .footer-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+      color: var(--silver-dark);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .footer-section.active .footer-content {
+      max-height: 300px;
+      margin-top: 10px;
+    }
+
+    .rights {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      max-width: 1000px;
+      margin: 0 auto;
+      font-weight: 300;
+    }
+
+    .rights br {
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    /* ========== Tool Modal ========== */
+    .tool-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(5px);
+    }
+
+    .modal-content {
+      background: var(--panel);
+      border-radius: var(--radius);
+      width: 90%;
+      max-width: 650px;
+      max-height: 80vh;
+      overflow-y: auto;
+      border: var(--border);
+      animation: modalSlide 0.3s;
+    }
+
+    @keyframes modalSlide {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-header {
+      padding: 20px;
+      border-bottom: var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h2 {
+      color: var(--gold);
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      color: var(--silver);
+      font-size: 22px;
+      cursor: pointer;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: all var(--transition);
+    }
+
+    .close-modal:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--gold);
+    }
+
+    .modal-body {
+      padding: 20px;
+    }
+
+    .sub-tools {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 15px;
+    }
+
+    .sub-tool {
+      background: rgba(0, 0, 0, 0.2);
+      padding: 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: all var(--transition);
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .sub-tool:hover {
+      background: rgba(255, 179, 0, 0.08);
+      border-color: rgba(255, 179, 0, 0.2);
+    }
+
+    .sub-tool h4 {
+      color: var(--silver);
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .sub-tool p {
+      color: var(--silver-dark);
+      font-size: 11px;
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    /* ========== Toast ========== */
+    #toast {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: var(--panel);
+      color: var(--silver);
+      padding: 14px 18px;
+      border-radius: var(--radius);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      z-index: 9999;
+      opacity: 0;
+      transition: opacity 0.3s, transform 0.3s;
+      transform: translateY(20px);
+      max-width: 320px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ========== Responsive ========== */
+    @media (max-width: 768px) {
+      header {
+        height: 60px;
+      }
+      
+      .header-container {
+        padding: 0 20px;
+      }
+      
+      .header-icon {
+        left: 20px;
+      }
+      
+      .header-icon img {
+        height: 30px;
+      }
+      
+      .header-logo img {
+        height: 34px;
+      }
+      
+      .header-wallet {
+        right: 20px;
+      }
+      
+      .header-wallet img {
+        height: 28px;
+      }
+      
+      .header-wallet p {
+        font-size: 9px;
+      }
+      
+      .hero {
+        margin-top: 75px;
+        padding: 0 20px;
+      }
+      
+      .hero-title {
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+      }
+      
+      .user-info-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        max-width: 400px;
+      }
+      
+      .user-info-grid::after {
+        display: none;
+      }
+      
+      .info-box {
+        padding: 18px;
+      }
+      
+      .info-value {
+        font-size: 18px;
+      }
+      
+      .tools {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        padding: 0 20px 40px;
+      }
+      
+      .contact-section {
+        padding: 0 20px;
+      }
+      
+      .contact-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 16px;
+      }
+      
+      .sub-tools {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header-container {
+        padding: 0 15px;
+      }
+      
+      .header-icon {
+        left: 15px;
+      }
+      
+      .header-wallet {
+        right: 15px;
+      }
+      
+      .header-wallet p {
+        display: none;
+      }
+      
+      .coupon-input-group {
+        flex-direction: column;
+      }
+      
+      .contact-icons {
+        gap: 12px;
+      }
+      
+      .contact-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+      }
+      
+      .footer-sections {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <!-- أيقونة المنصة على اليمين -->
+      <div class="header-icon">
+        <img src="sinicon.png" alt="أيقونة المنصة" />
+      </div>
+      
+      <!-- الشعار في المنتصف -->
+      <div class="header-logo">
+        <img src="sinlogo.png" alt="شعار SiNTools" />
+      </div>
+      
+      <!-- المحفظة على اليسار -->
+      <div class="header-wallet">
+        <a href="https://floosak.app.link/wNijDDxzyZb" target="_blank" aria-label="تحميل محفظة فلوسك">
+          <img src="logofloosak.png" alt="محفظة فلوسك" />
+        </a>
+        <p>حمل محفظة فلوسك</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1 class="hero-title">مرحبًا بك في منصة SiNTools للأدوات الإحترافية</h1>
+    
+    <button class="subscribe-btn" onclick="openWhatsApp()">
+      الإشتراك بالخطة المدفوعة
+    </button>
+    
+    <!-- User Info Grid -->
+    <div class="user-info-grid">
+      <div class="info-box right">
+        <div class="info-label">ID</div>
+        <span class="info-value" id="userIdDisplay">AB127USB</span>
+      </div>
+      
+      <div class="info-box left">
+        <div class="info-label">الاستخدامات المتبقية</div>
+        <span class="info-value" id="usageDisplay">5</span>
+        <div class="info-detail" id="resetTime"></div>
+      </div>
+    </div>
+    
+    <!-- Divider -->
+    <div class="section-divider"></div>
+    
+    <!-- Button to show coupon section -->
+    <button class="show-coupon-btn" onclick="showCouponSection()">
+      إدخال قسيمة مدفوعة
+    </button>
+    
+    <!-- Coupon Section -->
+    <div class="coupon-section" id="couponSection">
+      <h3>إدخال القسيمة المدفوعة</h3>
+      <div class="coupon-input-group">
+        <input type="text" id="couponInput" placeholder="أدخل رمز القسيمة (10 أحرف)" maxlength="10" />
+        <button id="applyCouponBtn" onclick="applyCouponFromInput()">تفعيل</button>
+      </div>
+      <p class="coupon-help">أو استخدم <kbd>Ctrl</kbd> + <kbd>K</kbd> لفتح إدخال القسيمة</p>
+    </div>
+  </section>
+
+  <!-- Alert Box -->
+  <div class="alert-box" id="alertBox" role="alert">
+    <p>حدث خطأ ، لقد استخدمت الخطة المجانية اليومية</p>
+    <div class="alert-actions">
+      <button class="btn btn-buy" onclick="scrollToContact()">شراء قسيمة</button>
+      <button class="btn btn-cancel" onclick="closeAlert()">إلغاء</button>
+    </div>
+  </div>
+
+  <!-- Tools Section -->
+  <div class="section-title">الأدوات</div>
+  <section class="tools">
+    <!-- Decoration -->
+    <div class="tool-card" onclick="useTool('Decoration')">
+      <div class="tool-icon">
+        <i class="fas fa-palette"></i>
+      </div>
+      <h3>الزخرفة</h3>
+      <p>أدوات زخرفة النصوص والتصاميم</p>
+      <p class="sub-count">5 فروع متاحة</p>
+    </div>
+
+    <!-- Writing -->
+    <div class="tool-card" onclick="useTool('Writing')">
+      <div class="tool-icon">
+        <i class="fas fa-feather-alt"></i>
+      </div>
+      <h3>الكتابة</h3>
+      <p>أدوات تحسين وتنسيق الكتابة</p>
+      <p class="sub-count">6 فروع متاحة</p>
+    </div>
+
+    <!-- Advanced search -->
+    <div class="tool-card" onclick="useTool('Advanced search')">
+      <div class="tool-icon">
+        <i class="fas fa-search-plus"></i>
+      </div>
+      <h3>البحث المتقدم</h3>
+      <p>تقنيات بحث متقدمة وفلاتر</p>
+      <p class="sub-count">4 فروع متاحة</p>
+    </div>
+
+    <!-- QR Code -->
+    <div class="tool-card" onclick="useTool('QR Code')">
+      <div class="tool-icon">
+        <i class="fas fa-qrcode"></i>
+      </div>
+      <h3>رمز الاستجابة السريع</h3>
+      <p>مولد وماسح رموز QR</p>
+      <p class="sub-count">3 فروع متاحة</p>
+    </div>
+
+    <!-- Units converter -->
+    <div class="tool-card" onclick="useTool('Units converter')">
+      <div class="tool-icon">
+        <i class="fas fa-balance-scale-right"></i>
+      </div>
+      <h3>محول الوحدات</h3>
+      <p>تحويل بين الوحدات القياسية</p>
+      <p class="sub-count">8 فروع متاحة</p>
+    </div>
+
+    <!-- External tools -->
+    <div class="tool-card" onclick="useTool('External tools')">
+      <div class="tool-icon">
+        <i class="fas fa-toolbox"></i>
+      </div>
+      <h3>أدوات خارجية</h3>
+      <p>أدوات متخصصة متنوعة</p>
+      <p class="sub-count">7 فروع متاحة</p>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact-section" id="contact">
+    <div class="contact-title">تواصل معنا</div>
+    <div class="contact-box">
+      <div class="contact-icons">
+        <a href="tel:+967711529266" class="contact-icon" title="الهاتف">
+          <i class="fas fa-phone"></i>
+        </a>
+        <a href="https://wa.me/967770054987" class="contact-icon" title="واتساب">
+          <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="https://www.instagram.com/sin.tools" class="contact-icon" title="إنستغرام">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://t.me/sintls" class="contact-icon" title="تيليجرام">
+          <i class="fab fa-telegram"></i>
+        </a>
+        <a href="mailto:sintoolsofficial@gmail.com" class="contact-icon" title="البريد الإلكتروني">
+          <i class="fas fa-envelope"></i>
+        </a>
+        <a href="https://www.pinterest.com/sintools" class="contact-icon" title="بينتيريست">
+          <i class="fab fa-pinterest"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-sections">
+      <div class="footer-section" onclick="toggleFooterSection(this)">
+        <h3>
+          من نحن؟
+          <i class="fas fa-chevron-down"></i>
+        </h3>
+        <div class="footer-content">
+          <p>منصة SiNTools الإحترافية هي منصة ويب شاملة ومتقدمة صُمّمت لتكون نقطة التقاء لكل الأدوات الرقمية التي يحتاجها المستخدمون في مختلف المجالات.</p>
+        </div>
+      </div>
+      
+      <div class="footer-section" onclick="toggleFooterSection(this)">
+        <h3>
+          سياسة الخصوصية
+          <i class="fas fa-chevron-down"></i>
+        </h3>
+        <div class="footer-content">
+          <p>نحن نحترم خصوصية المستخدمين ولا نشارك بياناتهم الشخصية مع أي جهة خارجية. نستخدم البيانات فقط لتحسين تجربة المستخدم.</p>
+        </div>
+      </div>
+      
+      <div class="footer-section" onclick="toggleFooterSection(this)">
+        <h3>
+          حول
+          <i class="fas fa-chevron-down"></i>
+        </h3>
+        <div class="footer-content">
+          <p>تم تطوير المنصة لتكون مساعدًا رقميًا متكاملًا. نسعى دائمًا لتطوير أدواتنا وإضافة المزيد من الميزات لخدمتكم.</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="rights">
+      جميع الحقوق محفوظة © 2023<br />It was created by Yassin Albahr
+    </div>
+  </footer>
+
+  <!-- Tool Modal -->
+  <div class="tool-modal" id="toolModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalTitle">اسم الأداة</h2>
+        <button class="close-modal" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="sub-tools" id="subToolsList">
+          <!-- سيتم تعبئته ديناميكياً -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ========== بيانات الأدوات والفروع ========== */
+    const TOOLS_DATA = {
+      'Decoration': [
+        { name: 'زخرفة النصوص العربية', desc: 'أدوات زخرفة النصوص العربية بخطوط جميلة' },
+        { name: 'زخرفة النصوص الإنجليزية', desc: 'زخرفة النصوص الإنجليزية برموز وتنسيقات' },
+        { name: 'مولد الأشكال الزخرفية', desc: 'إنشاء أشكال زخرفية عربية وإسلامية' },
+        { name: 'تنسيق النصوص الجاهزة', desc: 'نصوص جاهزة مزخرفة للاستخدام المباشر' },
+        { name: 'محول الخطوط العربية', desc: 'تحويل النصوص بين الخطوط العربية المختلفة' }
+      ],
+      'Writing': [
+        { name: 'مدقق النصوص الإملائي', desc: 'تدقيق إملائي للنصوص العربية' },
+        { name: 'مولد العناوين الجذابة', desc: 'إنشاء عناوين جذابة للمقالات والمحتوى' },
+        { name: 'محول النصوص للغة العربية الفصحى', desc: 'تحويل النصوص للغة العربية الفصحى' },
+        { name: 'عداد الكلمات والحروف', desc: 'عد الكلمات والحروف والجمل في النص' },
+        { name: 'مختصر النصوص الذكي', desc: 'اختصار النصوص الطويلة مع الحفاظ على المعنى' },
+        { name: 'مولد الأسماء والألقاب', desc: 'إنشاء أسماء وألقاب عربية وإنجليزية' }
+      ],
+      'Advanced search': [
+        { name: 'بحث في مواقع محددة', desc: 'البحث في مواقع محددة فقط' },
+        { name: 'بحث بالتاريخ والوقت', desc: 'فلترة النتائج حسب التاريخ والوقت' },
+        { name: 'بحث باللغة المحددة', desc: 'البحث عن محتوى بلغة محددة فقط' },
+        { name: 'بحث باستخدام عوامل متقدمة', desc: 'استخدام عوامل بحث متقدمة (AND, OR, NOT)' }
+      ],
+      'QR Code': [
+        { name: 'مولد QR Code', desc: 'إنشاء رموز QR للنصوص والروابط' },
+        { name: 'ماسح QR Code', desc: 'مسح رموز QR من الصور' },
+        { name: 'مولد QR Code مخصص', desc: 'إنشاء رموز QR بتصميمات وألوان مخصصة' }
+      ],
+      'Units converter': [
+        { name: 'محول الأطوال', desc: 'تحويل بين وحدات الطول (متر، قدم، ميل)' },
+        { name: 'محول الأوزان', desc: 'تحويل بين وحدات الوزن (كيلو، رطل، أوقية)' },
+        { name: 'محول الحرارة', desc: 'تحويل بين وحدات الحرارة (مئوية، فهرنهايت)' },
+        { name: 'محول العملات', desc: 'تحويل بين العملات العالمية' },
+        { name: 'محول المساحات', desc: 'تحويل وحدات المساحة' },
+        { name: 'محول السرعات', desc: 'تحويل وحدات السرعة' },
+        { name: 'محول الأحجام', desc: 'تحويل وحدات الحجم' },
+        { name: 'محول الوقت', desc: 'تحويل وحدات الوقت' }
+      ],
+      'External tools': [
+        { name: 'مولد كلمات المرور', desc: 'إنشاء كلمات مرور قوية وآمنة' },
+        { name: 'مولد الألوان', desc: 'إنشاء ألوان وتدرجات ألوان متناسقة' },
+        { name: 'مولد الرموز العشوائية', desc: 'إنشاء رموز عشوائية للاستخدامات المختلفة' },
+        { name: 'مولد الأكواد البرمجية', desc: 'إنشاء أكواد برمجية جاهزة' },
+        { name: 'أداة التشفير وفك التشفير', desc: 'تشفير وفك تشفير النصوص' },
+        { name: 'مولد الرموز الشريطية', desc: 'إنشاء رموز شريطية (Barcode)' },
+        { name: 'أداة تحليل النصوص', desc: 'تحليل النصوص وإحصائيات عنها' }
+      ]
+    };
+
+    /* ========== نظام ID المستخدم ========== */
+    function generateID() {
+      const L = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      const D = "0123456789";
+      const X = L + D;
+      let id = "";
+      
+      id += L[Math.floor(Math.random() * 26)];
+      id += L[Math.floor(Math.random() * 26)];
+      id += D[Math.floor(Math.random() * 10)];
+      id += D[Math.floor(Math.random() * 10)];
+      
+      for(let i = 0; i < 4; i++) {
+        id += X[Math.floor(Math.random() * X.length)];
+      }
+      return id;
+    }
+
+    /* ========== نظام القسائم (100 قسيمة) ========== */
+    const COUPONS = [
+      "E7Q9M2A8Z4", "E4L8R9T2X7", "E9Z2M7Q8A5", "E6A3X9R2M8", "E8T7Q4Z9L2",
+      "E5MZ8R7Q4A", "E3Q9A7MZ8R", "E7R2Z9M4A8", "E2M8Q9R7Z4", "E9A7ZQ2M8R",
+      "F1A2B3C4D5", "F6G7H8I9J0", "K1L2M3N4O5", "P6Q7R8S9T0", "U1V2W3X4Y5",
+      "Z6A7B8C9D0", "E1F2G3H4I5", "J6K7L8M9N0", "O1P2Q3R4S5", "T6U7V8W9X0",
+      "Y1Z2A3B4C5", "D6E7F8G9H0", "I1J2K3L4M5", "N6O7P8Q9R0", "S1T2U3V4W5",
+      "X6Y7Z8A9B0", "C1D2E3F4G5", "H6I7J8K9L0", "M1N2O3P4Q5", "R6S7T8U9V0",
+      "W1X2Y3Z4A5", "B6C7D8E9F0", "G1H2I3J4K5", "L6M7N8O9P0", "Q1R2S3T4U5",
+      "V6W7X8Y9Z0", "A1B2C3D4E5", "F6G7H8I9J0", "K1L2M3N4O5", "P6Q7R8S9T0",
+      "U1V2W3X4Y5", "Z6A7B8C9D0", "E1F2G3H4I5", "J6K7L8M9N0", "O1P2Q3R4S5",
+      "T6U7V8W9X0", "Y1Z2A3B4C5", "D6E7F8G9H0", "I1J2K3L4M5", "N6O7P8Q9R0",
+      "S1T2U3V4W5", "X6Y7Z8A9B0", "C1D2E3F4G5", "H6I7J8K9L0", "M1N2O3P4Q5",
+      "R6S7T8U9V0", "W1X2Y3Z4A5", "B6C7D8E9F0", "G1H2I3J4K5", "L6M7N8O9P0",
+      "Q1R2S3T4U5", "V6W7X8Y9Z0", "A1B2C3D4E5", "F6G7H8I9J0", "K1L2M3N4O5",
+      "P6Q7R8S9T0", "U1V2W3X4Y5", "Z6A7B8C9D0", "E1F2G3H4I5", "J6K7L8M9N0",
+      "O1P2Q3R4S5", "T6U7V8W9X0", "Y1Z2A3B4C5", "D6E7F8G9H0", "I1J2K3L4M5",
+      "N6O7P8Q9R0", "S1T2U3V4W5", "X6Y7Z8A9B0", "C1D2E3F4G5", "H6I7J8K9L0",
+      "M1N2O3P4Q5", "R6S7T8U9V0", "W1X2Y3Z4A5", "B6C7D8E9F0", "G1H2I3J4K5",
+      "L6M7N8O9P0", "Q1R2S3T4U5", "V6W7X8Y9Z0", "A1B2C3D4E5", "F6G7H8I9J0",
+      "K1L2M3N4O5", "P6Q7R8S9T0", "U1V2W3X4Y5", "Z6A7B8C9D0", "E1F2G3H4I5",
+      "J6K7L8M9N0", "O1P2Q3R4S5", "T6U7V8W9X0", "Y1Z2A3B4C5", "D6E7F8G9H0"
+    ];
+
+    /* ========== حالة المستخدم ========== */
+    const FREE_LIMIT = 5;
+    const COUPON_LIMIT = 3000;
+    const KEY_ID = "sin_user_id";
+    const KEY_USAGE = "sin_usage";
+    const KEY_COUPON = "sin_coupon";
+    const KEY_COUPON_LEFT = "sin_coupon_left";
+    const KEY_LAST_FREE = "sin_last_free";
+
+    let userID = localStorage.getItem(KEY_ID);
+    let usage = parseInt(localStorage.getItem(KEY_USAGE) || "0");
+    let coupon = localStorage.getItem(KEY_COUPON);
+    let couponLeft = parseInt(localStorage.getItem(KEY_COUPON_LEFT) || "0");
+    let lastFree = localStorage.getItem(KEY_LAST_FREE);
+
+    /* ========== تهيئة الهوية ========== */
+    if (!userID) {
+      userID = generateID();
+      localStorage.setItem(KEY_ID, userID);
+    }
+
+    /* ========== حساب وقت التجديد ========== */
+    function calculateResetTime() {
+      if (!lastFree || coupon) return "";
+      
+      const lastReset = parseInt(lastFree);
+      const nextReset = lastReset + (24 * 60 * 60 * 1000);
+      const now = Date.now();
+      const timeLeft = nextReset - now;
+      
+      if (timeLeft <= 0) return "يتجدد الآن";
+      
+      const hours = Math.floor(timeLeft / (60 * 60 * 1000));
+      const minutes = Math.floor((timeLeft % (60 * 60 * 1000)) / (60 * 1000));
+      
+      return `يتجدد بعد: ${hours} س ${minutes} د`;
+    }
+
+    /* ========== إعادة ضبط المجاني بعد 24 ساعة ========== */
+    function resetDailyIfNeeded() {
+      const now = Date.now();
+      if (!lastFree) {
+        lastFree = now.toString();
+        localStorage.setItem(KEY_LAST_FREE, lastFree);
+      } else {
+        const elapsed = now - parseInt(lastFree);
+        const DAY = 24 * 60 * 60 * 1000;
+        if (elapsed >= DAY) {
+          usage = 0;
+          localStorage.setItem(KEY_USAGE, "0");
+          lastFree = now.toString();
+          localStorage.setItem(KEY_LAST_FREE, lastFree);
+          toast("تم إعادة تعيين الاستخدامات المجانية اليومية ✅");
+          updateDisplay();
+        }
+      }
+    }
+
+    /* ========== تحديث العرض ========== */
+    function updateDisplay() {
+      document.getElementById('userIdDisplay').textContent = userID;
+      
+      if (coupon) {
+        document.getElementById('usageDisplay').textContent = couponLeft;
+        document.getElementById('usageDisplay').style.color = '#FFB300';
+        document.getElementById('resetTime').textContent = "خطة مدفوعة";
+        document.getElementById('resetTime').style.color = "#FFB300";
+      } else {
+        const remaining = FREE_LIMIT - usage;
+        document.getElementById('usageDisplay').textContent = remaining;
+        
+        if (remaining > 2) {
+          document.getElementById('usageDisplay').style.color = '#D4D4D4';
+        } else if (remaining > 0) {
+          document.getElementById('usageDisplay').style.color = '#FFB300';
+        } else {
+          document.getElementById('usageDisplay').style.color = '#ff4444';
+        }
+        
+        const resetText = calculateResetTime();
+        document.getElementById('resetTime').textContent = resetText;
+        document.getElementById('resetTime').style.color = remaining > 0 ? "#888888" : "#ff4444";
+      }
+      
+      // إظهار/إخفاء التنبيه
+      if (!coupon && usage >= FREE_LIMIT) {
+        document.getElementById('alertBox').style.display = 'block';
+      } else {
+        document.getElementById('alertBox').style.display = 'none';
+      }
+    }
+
+    /* ========== التحقق من إمكانية الاستخدام ========== */
+    function canUseTool() {
+      if (coupon) {
+        return couponLeft > 0;
+      } else {
+        return usage < FREE_LIMIT;
+      }
+    }
+
+    /* ========== استخدام أداة ========== */
+    let currentTool = '';
+    
+    function useTool(toolName) {
+      if (!canUseTool()) {
+        document.getElementById('alertBox').style.display = 'block';
+        return;
+      }
+      
+      currentTool = toolName;
+      const modal = document.getElementById('toolModal');
+      const title = document.getElementById('modalTitle');
+      const subToolsList = document.getElementById('subToolsList');
+      
+      title.textContent = toolName;
+      subToolsList.innerHTML = '';
+      
+      if (TOOLS_DATA[toolName]) {
+        TOOLS_DATA[toolName].forEach((subTool, index) => {
+          const subToolElement = document.createElement('div');
+          subToolElement.className = 'sub-tool';
+          subToolElement.innerHTML = `
+            <h4>${subTool.name}</h4>
+            <p>${subTool.desc}</p>
+          `;
+          subToolElement.onclick = () => useSubTool(toolName, index);
+          subToolsList.appendChild(subToolElement);
+        });
+      }
+      
+      modal.style.display = 'flex';
+    }
+
+    /* ========== استخدام فرع أداة ========== */
+    function useSubTool(toolName, subToolIndex) {
+      let success = false;
+      
+      if (coupon) {
+        if (couponLeft > 0) {
+          couponLeft--;
+          localStorage.setItem(KEY_COUPON_LEFT, couponLeft.toString());
+          toast(`✓ تم استخدام ${TOOLS_DATA[toolName][subToolIndex].name} | متبقي: ${couponLeft}`);
+          success = true;
+        } else {
+          toast("✗ انتهت القسيمة، يرجى شراء قسيمة جديدة");
+        }
+      } else {
+        if (usage < FREE_LIMIT) {
+          usage++;
+          localStorage.setItem(KEY_USAGE, usage.toString());
+          localStorage.setItem(KEY_LAST_FREE, Date.now().toString());
+          const remaining = FREE_LIMIT - usage;
+          toast(`✓ تم استخدام ${TOOLS_DATA[toolName][subToolIndex].name} | متبقي: ${remaining}`);
+          success = true;
+        } else {
+          toast("✗ لقد استنفذت الاستخدامات المجانية اليومية");
+        }
+      }
+      
+      updateDisplay();
+      closeModal();
+      
+      if (success && !coupon && usage >= FREE_LIMIT) {
+        document.getElementById('alertBox').style.display = 'block';
+      }
+    }
+
+    /* ========== إغلاق النافذة ========== */
+    function closeModal() {
+      document.getElementById('toolModal').style.display = 'none';
+    }
+
+    /* ========== إظهار قسم القسيمة ========== */
+    function showCouponSection() {
+      document.getElementById('couponSection').classList.add('active');
+      document.getElementById('couponInput').focus();
+    }
+
+    /* ========== تطبيق القسيمة ========== */
+    function applyCouponFromInput() {
+      const code = document.getElementById('couponInput').value.trim().toUpperCase();
+      applyCoupon(code);
+    }
+
+    function applyCoupon(code) {
+      if (!code) {
+        toast("يرجى إدخال القسيمة");
+        return;
+      }
+      
+      if (COUPONS.includes(code) || /^[A-Z0-9]{10}$/.test(code)) {
+        coupon = code;
+        couponLeft = COUPON_LIMIT;
+        localStorage.setItem(KEY_COUPON, coupon);
+        localStorage.setItem(KEY_COUPON_LEFT, couponLeft.toString());
+        toast(`✓ تم تفعيل القسيمة بنجاح | ${couponLeft} استخدام متبقي`);
+        updateDisplay();
+        document.getElementById('couponInput').value = '';
+        document.getElementById('couponSection').classList.remove('active');
+      } else {
+        toast("✗ القسيمة غير صحيحة أو منتهية الصلاحية");
+      }
+    }
+
+    /* ========== وظائف المساعدة ========== */
+    function openWhatsApp() {
+      window.open('https://wa.me/967770054987?text=%D9%87%D9%84%20%D9%8A%D9%85%D9%83%D9%86%D9%86%D9%8A%20%D8%B4%D8%B1%D8%A7%D8%A1%20coupon%20%D8%A7%D9%84%D8%A2%D9%86%D8%9F', '_blank');
+    }
+
+    function scrollToContact() {
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function closeAlert() {
+      document.getElementById('alertBox').style.display = 'none';
+      window.location.href = 'about:blank';
+    }
+
+    function toggleFooterSection(section) {
+      section.classList.toggle('active');
+    }
+
+    /* ========== Toast ========== */
+    function toast(msg) {
+      let t = document.getElementById('toast');
+      if (!t) {
+        t = document.createElement('div');
+        t.id = 'toast';
+        document.body.appendChild(t);
+      }
+      t.textContent = msg;
+      t.className = 'show';
+      
+      setTimeout(() => {
+        t.className = t.className.replace('show', '');
+      }, 2500);
+    }
+
+    /* ========== اختصارات لوحة المفاتيح ========== */
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        showCouponSection();
+      }
+      
+      if (e.key === 'Escape') {
+        closeModal();
+        document.getElementById('couponSection').classList.remove('active');
+      }
+    });
+
+    /* ========== إغلاق النافذة عند النقر خارجها ========== */
+    window.onclick = function(event) {
+      const modal = document.getElementById('toolModal');
+      if (event.target == modal) {
+        closeModal();
+      }
+      
+      const couponSection = document.getElementById('couponSection');
+      if (!couponSection.contains(event.target) && !event.target.closest('.show-coupon-btn')) {
+        couponSection.classList.remove('active');
+      }
+    };
+
+    /* ========== تحديث عدد الفروع ========== */
+    function updateToolCounts() {
+      document.querySelectorAll('.tool-card').forEach(card => {
+        const toolName = card.querySelector('h3').textContent;
+        if (TOOLS_DATA[toolName]) {
+          const count = TOOLS_DATA[toolName].length;
+          const subCount = card.querySelector('.sub-count');
+          if (subCount) {
+            subCount.textContent = count + ' فروع متاحة';
+          }
+        }
+      });
+    }
+
+    /* ========== تحديث وقت التجديد كل دقيقة ========== */
+    function updateResetTimePeriodically() {
+      setInterval(() => {
+        if (!coupon) {
+          updateDisplay();
+        }
+      }, 60000); // كل دقيقة
+    }
+
+    /* ========== تهيئة الصفحة ========== */
+    function init() {
+      resetDailyIfNeeded();
+      updateDisplay();
+      updateToolCounts();
+      updateResetTimePeriodically();
+      
+      // فتح قسم "من نحن" افتراضياً
+      document.querySelector('.footer-section').classList.add('active');
+    }
+
+    // تشغيل التهيئة عند تحميل الصفحة
+    window.onload = init;
+  </script>
+</body>
+</html>
